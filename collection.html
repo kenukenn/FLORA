@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLORA — Outfit Ideas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="assets/css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <button class="icon-btn" id="menuToggle">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+
+    <div class="nav-links">
+      <a class="nav-link" data-nav="HOME" href="index.html" style="text-decoration: none;">HOME</a>
+      <a class="nav-link active" data-nav="COLLECTIONS" href="collection.html" style="text-decoration: none;">COLLECTIONS</a>
+      <a class="nav-link" data-nav="NEW" href="new.html" style="text-decoration: none;">NEW</a>
+    </div>
+
+    <div class="search-wrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="searchInput" placeholder="Search outfits, brands, styles...">
+      <button class="clear-btn" id="clearSearch">&times;</button>
+    </div>
+
+    <div class="nav-icons">
+      <button class="icon-btn square" title="Notifications">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        <span class="badge"></span>
+      </button>
+      <button class="icon-btn square" title="Bag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      </button>
+      <button class="icon-btn circle" title="Profile">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <div class="sidebar-inner">
+      <div style="text-align: center; margin-bottom: 30px;">
+        <span class="flora-logo">FLORA</span>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <div class="section-label">STYLE</div>
+      
+      <div class="style-cards">
+         <div class="style-card" data-style="STREETWEAR" onclick="loadPage('streetwear.html')">
+          <img src="images/grunge.jpg" alt="Streetwear">
+          <span class="style-label">STREETWEAR</span>
+          <svg class="style-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+        <div class="style-card" data-style="CLEAN" onclick="loadPage('clean.html')">
+          <img src="images/clean.jpg" alt="Clean">
+          <span class="style-label">CLEAN</span>
+          <svg class="style-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+        <div class="style-card" data-style="Y2K" onclick="loadPage('y2k.html')">
+          <img src="images/y2k.jpg" alt="Y2K">
+          <span class="style-label">Y2K</span>
+          <svg class="style-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </div>
+      </div>
+
+      <div style="margin-top: 26px;">
+        <div class="divider"></div>
+        <div class="section-label">TRENDING</div>
+        <div class="trending-item">#Oversized Fits</div>
+        <div class="trending-item">#Earth Tones</div>
+        <div class="trending-item">#Layered Looks</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="mainContent">
+    <div class="main-header">
+      <div>
+        <h2 class="main-title" id="mainTitle">Collections</h2>
+        <p class="main-subtitle" id="mainSubtitle">Your collections</p>
+      </div>
+      <div class="pieces-count" id="piecesCount">14 pieces</div>
+    </div>
+
+    <div class="masonry-grid" id="masonryGrid">
+      <!-- Cards injected via JS -->
+    </div>
+
+    <div class="load-more-wrap">
+      <button class="load-more-btn">LOAD MORE</button>
+    </div>
+  </main>
+
+  <script>
+    //buat gambar
+    const cards = [
+      { id: 1, h: 420, imgSrc: 'images/outfit19.jpg', label: 'Semi formal fits' },
+      { id: 2, h: 500, imgSrc: 'images/outfit20.jpg', label: 'Red flannel' },
+      { id: 3, h: 480, imgSrc: 'images/outfit21.jpg', label: 'Semi formal fits' },
+      { id: 4, h: 500, imgSrc: 'images/outfit22.jpg', label: 'ST fits' },
+      { id: 8, h: 350, imgSrc: 'images/outfit23.jpg', label: 'Casual fits' },
+      { id: 9, h: 500, imgSrc: 'images/outfit24.jpg', label: 'Jersey fits' },
+      { id: 10, h: 330, imgSrc: 'images/outfit25.jpg', label: 'Y2K Streetwear' },
+      { id: 11, h: 500, imgSrc: 'images/outfit26.jpg', label: 'Short jeans' },
+      { id: 12, h: 360, imgSrc: 'images/outfit27.jpg', label: 'Boys fits' },
+      { id: 14, h: 310, imgSrc: 'images/outfit28.jpg', label: 'Upper Flannel' },
+      { id: 15, h: 500, imgSrc: 'images/outfit29.jpg', label: 'Fall sneakers recommendation' },
+      { id: 16, h: 380, imgSrc: 'images/outfit30.jpg', label: 'Street couple fits' },
+      { id: 17, h: 460, imgSrc: 'images/outfit31.jpg', label: 'Dark plaid shirt' },
+      { id: 18, h: 500, imgSrc: 'images/outfit32.jpg', label: 'Footwear recomendation' },
+    ];
+
+    const bagSVG = `<svg class="card-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>`;
+
+    //buat render
+    const grid = document.getElementById('masonryGrid');
+    cards.forEach((card, index) => {
+      const item = document.createElement('div');
+      item.className = 'masonry-item';
+      item.style.animationDelay = `${index * 40}ms`;
+      
+      let footerHtml = '';
+      if (card.label) {
+        footerHtml = `<div class="card-footer"><span class="card-label">${card.label}</span>${bagSVG}</div>`;
+      }
+      
+      item.innerHTML = `<img src="${card.imgSrc}" alt="Outfit inspiration ${card.id}" loading="lazy" style="height: ${card.h}px; width: 100%; object-fit: cover;">${footerHtml}`;
+      grid.appendChild(item);
+    });
+
+    //toggle sidebar
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('mainContent');
+    
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('closed');
+      mainContent.classList.toggle('expanded');
+    });
+
+    //navlink
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+
+    //style card
+    const styleCards = document.querySelectorAll('.style-card');
+    const mainTitle = document.getElementById('mainTitle');
+    const mainSubtitle = document.getElementById('mainSubtitle');
+
+    styleCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const style = card.getAttribute('data-style');
+        const isActive = card.classList.contains('active-style');
+        
+        styleCards.forEach(c => c.classList.remove('active-style'));
+        
+        if (!isActive) {
+          card.classList.add('active-style');
+          mainTitle.textContent = `${style} Styles`;
+          mainSubtitle.textContent = `Curated ${style.toLowerCase()} looks for you`;
+        } else {
+          mainTitle.textContent = 'Explore Outfits';
+          mainSubtitle.textContent = 'Discover your next favorite look';
+        }
+      });
+    });
+
+    //search input clear button
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+
+    searchInput.addEventListener('input', () => {
+      clearSearch.style.display = searchInput.value ? 'block' : 'none';
+    });
+
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      clearSearch.style.display = 'none';
+      searchInput.focus();
+    });
+
+    function loadPage(page){
+        window.location.href=page;
+    }
+  </script>
+  <script src="assets/js/flora.js"></script>
+</body>
+</html>
